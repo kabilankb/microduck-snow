@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MicroDuck in the Snow</title>
+<meta name="description" content="A MicroDuck policy trained on flat ground, tested in simulated MPM snow with Isaac Lab and Newton.">
+<meta property="og:title" content="MicroDuck in the Snow"><meta property="og:description" content="Trained on flat ground. Tested in simulated snow.">
+<meta property="og:image" content="https://kabilankb.github.io/microduck-snow/media/poster.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Geist;src:url(fonts/geist.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:GeistMono;src:url(fonts/geist-mono.ttf);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#e9edf5;color:#18223a;font:18px/1.6 Geist,system-ui,sans-serif}
+.w{max-width:1080px;margin:0 auto;padding:0 24px}
+header{background:linear-gradient(#0a1020,#1a2745 62%,#e9edf5 62%);color:#f2f5fc;padding:56px 0 0}
+h1{font-size:clamp(42px,8vw,88px);line-height:1;letter-spacing:-.04em;margin:0 0 18px;font-weight:650;text-wrap:balance}
+header p{font-size:21px;max-width:36em;margin:0 0 24px;color:#cfd8ec}
+header a{color:#ffce45;font-weight:550}
+header nav{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+video,img{display:block;width:100%;height:auto;border-radius:6px}
+.note{border-top:3px solid #e0a800;margin:20px 0 0;padding-top:12px;font-size:16px;max-width:46em}
+section{padding:64px 0 0}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-.025em;margin:0 0 14px;font-weight:620;text-wrap:balance}
+h3{font-size:20px;margin:16px 0 4px}
+p{max-width:42em;margin:0 0 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}.two p{font-size:17px}
+figure{margin:24px 0 0}figcaption{font-size:15px;color:#48546e;margin-top:10px;max-width:50em}
+table{width:100%;border-collapse:collapse;margin-top:24px}
+th,td{text-align:left;padding:10px 12px 10px 0;font-weight:500;border-bottom:1px solid #cbd3e2}
+thead th{font-size:14px;color:#48546e}tbody th{white-space:nowrap}
+.b{width:52%}.b i{display:block;height:20px;background:#2f62c4;border-radius:0 4px 4px 0}
+.v{white-space:nowrap;font-weight:650}.r{white-space:nowrap;color:#48546e;font-size:15px}
+.fall{color:#a92222;font-weight:650}
+pre{background:#121b31;color:#e4eaf8;padding:20px;border-radius:6px;overflow-x:auto;font:14px/1.6 GeistMono,monospace}
+a{color:#1f4fa8}li{margin-bottom:8px;max-width:44em}
+footer{margin-top:72px;padding:32px 0 48px;background:#121b31;color:#c4cee4;font-size:15px}footer a{color:#ffce45}
+@media(max-width:700px){.two{grid-template-columns:1fr}.b{width:25%}.r,thead th:last-child{display:none}th,td{padding-right:8px;font-size:16px}section{padding-top:48px}}
+</style></head><body>
+<header><div class="w">
+<h1>MicroDuck in the Snow</h1>
+<p>A small walking robot learns on flat ground, then steps into simulated snow it has never seen. Built with Isaac Lab, Newton and Isaac Sim.</p>
+<nav><a href="https://github.com/kabilankb/microduck-snow">Code on GitHub</a><a href="#run">Run it yourself</a></nav>
+<video controls playsinline preload="metadata" poster="media/poster.jpg" src="media/microduck_in_the_snow.mp4" aria-label="MicroDuck in the Snow, 52 second film with music"></video>
+</div></header>
+<main class="w">
+<p class="note"><strong>About the film.</strong> The ducks start on a strip of simulated snow and drift off its side after 9 to 11 seconds of walking. In the later shots, including most of the one captioned “Every footprint is simulated”, they are on hard ground that is drawn as snow.</p>
+<section><h2>Deeper snow slows it down. Packed snow topples it.</h2>
+<p>The same policy, asked to walk at 0.20 m/s for 7 seconds, twice on each surface.</p>
+<table><thead><tr><th>Ground</th><th>Walking speed</th><th>Mean</th><th>Each run (m/s)</th></tr></thead><tbody>
+<tr><th scope="row">Hard ground</th><td class="b"><i style="width:100%"></i></td><td class="v">0.19 m/s</td><td class="r">0.18 / 0.19</td></tr>
+<tr><th scope="row">1 cm fresh snow</th><td class="b"><i style="width:91%"></i></td><td class="v">0.17 m/s</td><td class="r">0.16 / 0.18</td></tr>
+<tr><th scope="row">2 cm fresh snow</th><td class="b"><i style="width:71%"></i></td><td class="v">0.13 m/s</td><td class="r">0.13 / 0.14</td></tr>
+<tr><th scope="row">3 cm fresh snow</th><td class="b"><i style="width:57%"></i></td><td class="v">0.11 m/s</td><td class="r">0.12 / 0.09</td></tr>
+<tr><th scope="row">3 cm packed snow</th><td class="b"></td><td class="fall">Falls</td><td class="r">fell in both</td></tr>
+</tbody></table>
+<figure><figcaption>Policy after 4,500 training iterations. Fresh snow yields at 2 kPa, packed snow at 100 kPa. Two runs per surface is a small sample.</figcaption></figure>
+<p style="margin-top:20px">In fresh snow the feet press through to the firm ground below. On packed snow the duck stands on the snow itself, which gives way softly; its knees fold and it falls. With the snow moved out of the way and the same solver coupling running, it walks normally, so the snow contact is what brings it down.</p>
+</section>
+<section><h2>The feet shape the snow, and the snow pushes back</h2>
+<p>Newton’s material point method simulates the snow as about 390,000 particles. A second solver runs the robot and its servos, and the two exchange contact forces every step.</p>
+<figure><img src="media/footprints.png" width="1400" height="480" loading="lazy" alt="Height map seen from above: two lines of footprints curve from the left across the snow and leave by the lower edge">
+<figcaption>Recorded snow height from one film walk, seen from above (1.75 × 0.6 m). Darker is deeper. The duck starts at the left and curves off the lower edge.</figcaption></figure>
+</section>
+<section><h2>From flat ground to a snowy clearing</h2>
+<div class="two">
+<div><video controls muted loop playsinline preload="metadata" src="media/training.mp4" aria-label="Many MicroDucks walking on flat ground"></video><h3>Training</h3><p>4,096 ducks practise in parallel on flat ground in Isaac Lab 3, using PPO and a servo model with gear backlash. No snow appears in training.</p></div>
+<div><img src="media/world.jpg" width="1280" height="720" loading="lazy" alt="Moonlit clearing with a lit Christmas tree, lanterns, spruce forest and small ducks"><h3>Snow world</h3><p>Isaac Sim replays the recorded walks and footprints around a Christmas tree. The 120,000 falling flakes are simulated live with PhysX and do not touch the ducks.</p></div>
+</div></section>
+<section id="run"><h2>Run it yourself</h2>
+<p>You need Linux, an NVIDIA GPU with about 14 GB of free memory for the snow walk, and uv. The trained policy is included. Isaac Sim 5.1 is only needed for the snow world.</p>
+<pre><code>git clone https://github.com/isaac-sim/IsaacLab.git IsaacLab3
+git -C IsaacLab3 checkout 9860e2bd8638adee97dc08f62299c1243344611a
+git clone https://github.com/kabilankb/microduck-snow.git
+cd microduck-snow &amp;&amp; uv sync
+
+uv run python scripts/snow_walk.py \
+  --policy policies/microduck_flat_iter4500.pt \
+  --seconds 8 --stand-start 1 --speed 0.2 \
+  --bed -0.25 -0.3 0 2.0 0.3 0.02 --z-offset -0.01 \
+  --yield-pressure 2e3 --out outputs/walk.npz presets=backlash</code></pre>
+<p>The <a href="https://github.com/kabilankb/microduck-snow#readme">README</a> covers training, the snow world and the film.</p></section>
+<section><h2>What comes next</h2><ul>
+<li>Train on soft, compliant ground so the duck can stay up on packed snow.</li>
+<li>Add heading control so long walks stay on the snow.</li>
+<li>Try it on a physical MicroDuck. So far, everything here is simulation.</li></ul></section>
+</main>
+<footer><div class="w"><p>By Kabilan KB. Code: BSD-3-Clause. MicroDuck is by <a href="https://github.com/pollen-robotics/microduck_rl">Pollen Robotics</a>; its geometry, and the film and images showing it, are CC BY-NC-SA 4.0.</p><p>Trees and sky: NVIDIA asset libraries. Music: Jingle Bells (J. L. Pierpont, 1857, public domain), synthesised for this film.</p></div></footer>
+</body></html>

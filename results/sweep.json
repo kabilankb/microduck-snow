@@ -1,0 +1,213 @@
+{
+ "command": 0.2,
+ "seconds": 7.0,
+ "seeds": 2,
+ "iterations": 4500,
+ "rows": [
+  {
+   "label": "Hard ground",
+   "speed": 0.187,
+   "note": "",
+   "runs": [
+    {
+     "seconds": 8.0,
+     "commanded_speed": 0.2,
+     "turn_rate": 0.0,
+     "walk_seconds": 7.0,
+     "distance_m": 1.258,
+     "mean_walking_speed": 0.18,
+     "max_tilt_deg": 8.7,
+     "fell": false,
+     "snow_depth_m": 0.03,
+     "deepest_print_m": 0.03,
+     "particles": 0,
+     "ground": "hard",
+     "yield_pressure": null,
+     "coupling": null,
+     "sim_seconds_per_wall_second": 2.12
+    },
+    {
+     "seconds": 8.0,
+     "commanded_speed": 0.2,
+     "turn_rate": 0.0,
+     "walk_seconds": 7.0,
+     "distance_m": 1.358,
+     "mean_walking_speed": 0.194,
+     "max_tilt_deg": 7.5,
+     "fell": false,
+     "snow_depth_m": 0.03,
+     "deepest_print_m": 0.03,
+     "particles": 0,
+     "ground": "hard",
+     "yield_pressure": null,
+     "coupling": null,
+     "sim_seconds_per_wall_second": 1.995
+    }
+   ]
+  },
+  {
+   "label": "1 cm fresh snow",
+   "speed": 0.171,
+   "note": "",
+   "runs": [
+    {
+     "seconds": 8.0,
+     "commanded_speed": 0.2,
+     "turn_rate": 0.0,
+     "walk_seconds": 7.0,
+     "distance_m": 1.127,
+     "mean_walking_speed": 0.161,
+     "max_tilt_deg": 9.0,
+     "fell": false,
+     "snow_depth_m": 0.01,
+     "deepest_print_m": 0.01,
+     "particles": 108900,
+     "ground": "mpm_snow",
+     "yield_pressure": 2000.0,
+     "coupling": "lagged x1 fixed",
+     "sim_seconds_per_wall_second": 0.04
+    },
+    {
+     "seconds": 8.0,
+     "commanded_speed": 0.2,
+     "turn_rate": 0.0,
+     "walk_seconds": 7.0,
+     "distance_m": 1.265,
+     "mean_walking_speed": 0.181,
+     "max_tilt_deg": 9.3,
+     "fell": false,
+     "snow_depth_m": 0.01,
+     "deepest_print_m": 0.01,
+     "particles": 108900,
+     "ground": "mpm_snow",
+     "yield_pressure": 2000.0,
+     "coupling": "lagged x1 fixed",
+     "sim_seconds_per_wall_second": 0.037
+    }
+   ]
+  },
+  {
+   "label": "2 cm fresh snow",
+   "speed": 0.132,
+   "note": "",
+   "runs": [
+    {
+     "seconds": 8.0,
+     "commanded_speed": 0.2,
+     "turn_rate": 0.0,
+     "walk_seconds": 7.0,
+     "distance_m": 0.896,
+     "mean_walking_speed": 0.128,
+     "max_tilt_deg": 12.5,
+     "fell": false,
+     "snow_depth_m": 0.02,
+     "deepest_print_m": 0.02,
+     "particles": 217800,
+     "ground": "mpm_snow",
+     "yield_pressure": 2000.0,
+     "coupling": "lagged x1 fixed",
+     "sim_seconds_per_wall_second": 0.037
+    },
+    {
+     "seconds": 8.0,
+     "commanded_speed": 0.2,
+     "turn_rate": 0.0,
+     "walk_seconds": 7.0,
+     "distance_m": 0.948,
+     "mean_walking_speed": 0.135,
+     "max_tilt_deg": 9.7,
+     "fell": false,
+     "snow_depth_m": 0.02,
+     "deepest_print_m": 0.02,
+     "particles": 217800,
+     "ground": "mpm_snow",
+     "yield_pressure": 2000.0,
+     "coupling": "lagged x1 fixed",
+     "sim_seconds_per_wall_second": 0.039
+    }
+   ]
+  },
+  {
+   "label": "3 cm fresh snow",
+   "speed": 0.107,
+   "note": "",
+   "runs": [
+    {
+     "seconds": 8.0,
+     "commanded_speed": 0.2,
+     "turn_rate": 0.0,
+     "walk_seconds": 7.0,
+     "distance_m": 0.856,
+     "mean_walking_speed": 0.122,
+     "max_tilt_deg": 15.7,
+     "fell": false,
+     "snow_depth_m": 0.03,
+     "deepest_print_m": 0.0272,
+     "particles": 326700,
+     "ground": "mpm_snow",
+     "yield_pressure": 2000.0,
+     "coupling": "lagged x1 fixed",
+     "sim_seconds_per_wall_second": 0.036
+    },
+    {
+     "seconds": 8.0,
+     "commanded_speed": 0.2,
+     "turn_rate": 0.0,
+     "walk_seconds": 7.0,
+     "distance_m": 0.649,
+     "mean_walking_speed": 0.093,
+     "max_tilt_deg": 12.2,
+     "fell": false,
+     "snow_depth_m": 0.03,
+     "deepest_print_m": 0.0284,
+     "particles": 326700,
+     "ground": "mpm_snow",
+     "yield_pressure": 2000.0,
+     "coupling": "lagged x1 fixed",
+     "sim_seconds_per_wall_second": 0.036
+    }
+   ]
+  },
+  {
+   "label": "3 cm packed snow",
+   "speed": null,
+   "note": "falls over",
+   "runs": [
+    {
+     "seconds": 8.0,
+     "commanded_speed": 0.2,
+     "turn_rate": 0.0,
+     "walk_seconds": 7.0,
+     "distance_m": 0.113,
+     "mean_walking_speed": 0.016,
+     "max_tilt_deg": 68.2,
+     "fell": true,
+     "snow_depth_m": 0.03,
+     "deepest_print_m": 0.027,
+     "particles": 326700,
+     "ground": "mpm_snow",
+     "yield_pressure": 100000.0,
+     "coupling": "lagged x1 fixed",
+     "sim_seconds_per_wall_second": 0.05
+    },
+    {
+     "seconds": 8.0,
+     "commanded_speed": 0.2,
+     "turn_rate": 0.0,
+     "walk_seconds": 7.0,
+     "distance_m": 0.12,
+     "mean_walking_speed": 0.017,
+     "max_tilt_deg": 69.3,
+     "fell": true,
+     "snow_depth_m": 0.03,
+     "deepest_print_m": 0.0286,
+     "particles": 326700,
+     "ground": "mpm_snow",
+     "yield_pressure": 100000.0,
+     "coupling": "lagged x1 fixed",
+     "sim_seconds_per_wall_second": 0.057
+    }
+   ]
+  }
+ ]
+}

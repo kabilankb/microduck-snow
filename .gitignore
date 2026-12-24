@@ -1,0 +1,26 @@
+.venv/
+.pytest_cache/
+.ruff_cache/
+**/__pycache__/
+**/*.egg-info/
+*.py[cod]
+build/
+dist/
+
+logs/
+outputs/
+videos/
+wandb/
+
+.vscode/settings.json
+.vscode/launch.json
+pyrightconfig.json
+
+# downloaded by world/scripts/fetch_assets.sh
+world/assets/Vegetation/
+world/assets/skies/
+world/assets/duck/*.usd
+world/logs/
+scenes/
+runlogs/
+film/music.wav
